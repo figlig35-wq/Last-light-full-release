@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta
+      name="description"
+      content="Last Light is a 2D top-down zombie survival game set in a dead forest."
+    />
+    <meta name="theme-color" content="#090b08" />
+    <meta property="og:title" content="Last Light" />
+    <meta property="og:description" content="Hold the dead woods with your pistol and survive the waves." />
+    <meta property="og:type" content="website" />
+    <title>Last Light | Zombie Survival Game</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <audio id="musicTrack" src="assets/ultimos-en-pie.mp3" loop preload="auto"></audio>
+
+    <header class="site-header" aria-label="Site header">
+      <a class="site-brand" href="./" aria-label="Last Light home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Last Light</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <button id="sitePlay" type="button">Play</button>
+        <button id="siteOptions" type="button">Options</button>
+      </nav>
+    </header>
+
+    <main class="game-shell" aria-label="Last Light game">
+      <canvas id="game" aria-label="Top-down zombie survival game"></canvas>
+    </main>
+
+    <div class="hud" aria-hidden="true">
+      <div class="stat">
+        <span>Health</span>
+        <strong id="health">100</strong>
+      </div>
+      <div class="stat">
+        <span>Ammo</span>
+        <strong id="ammo">50 / 50</strong>
+      </div>
+      <div class="stat">
+        <span>Wave</span>
+        <strong id="wave">1</strong>
+      </div>
+      <div class="stat">
+        <span>Score</span>
+        <strong id="score">0</strong>
+      </div>
+    </div>
+
+    <div class="crate-indicator" aria-hidden="true">
+      <span>Ammo Crates</span>
+      <strong id="crates">0 / 50</strong>
+      <small id="crateTimer">Next 15s</small>
+    </div>
+
+    <div class="health-indicator" aria-hidden="true">
+      <span>Health Crates</span>
+      <strong id="healthCrates">0 / 50</strong>
+      <small id="healthCrateTimer">Next 15s</small>
+    </div>
+
+    <button id="reload" class="reload" type="button" aria-label="Reload pistol">Reload</button>
+    <button id="menu" class="menu-toggle" type="button" aria-label="Return to menu">Menu</button>
+
+    <div class="stick move-stick" id="moveStick" aria-hidden="true">
+      <div class="nub" id="moveNub"></div>
+    </div>
+    <div class="stick aim-stick" id="aimStick" aria-hidden="true">
+      <div class="nub" id="aimNub"></div>
+    </div>
+
+    <section class="overlay home-menu" id="overlay">
+      <div class="menu-sky" aria-hidden="true">
+        <div class="cloud cloud-left"></div>
+        <div class="cloud cloud-right"></div>
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+        <div class="menu-tree tree-left"></div>
+        <div class="menu-tree tree-right"></div>
+      </div>
+      <div class="menu-panel">
+        <div id="mainMenuContent">
+          <p class="kicker">Forest Holdout</p>
+          <h1><span>Last</span><span>Light</span></h1>
+          <p class="menu-copy">Survive the woods, grab ammo and health crates, and hold the forest.</p>
+          <div class="menu-stats" aria-hidden="true">
+            <div>
+              <span>Mag</span>
+              <strong>50</strong>
+            </div>
+            <div>
+              <span>Crates</span>
+              <strong>15s</strong>
+            </div>
+            <div>
+              <span>Medkits</span>
+              <strong>15s</strong>
+            </div>
+          </div>
+          <div class="menu-actions">
+            <button id="start" class="menu-button" type="button">Play</button>
+            <button id="options" class="menu-button secondary-button" type="button">Options</button>
+            <button id="credits" class="menu-button secondary-button" type="button">Credits</button>
+          </div>
+        </div>
+        <div id="optionsPanel" class="options-panel" hidden>
+          <p class="kicker">Options</p>
+          <h2>Dark Woods</h2>
+          <label class="option-row" for="sensitivitySlider">
+            <span>
+              Sensitivity
+              <strong id="sensitivityValue">100%</strong>
+            </span>
+            <input id="sensitivitySlider" type="range" min="50" max="200" step="10" value="100" />
+          </label>
+          <label class="option-row" for="fpsCapSlider">
+            <span>
+              FPS Cap
+              <strong id="fpsCapValue">60</strong>
+            </span>
+            <input id="fpsCapSlider" type="range" min="30" max="120" step="15" value="60" />
+          </label>
+          <label class="option-row toggle-row" for="musicToggle">
+            <span>
+              Music
+              <strong id="musicValue">On</strong>
+            </span>
+            <input id="musicToggle" type="checkbox" checked />
+          </label>
+          <div class="menu-actions">
+            <button id="backToMenu" class="menu-button secondary-button" type="button">Back</button>
+          </div>
+        </div>
+        <div id="creditsPanel" class="credits-panel" hidden>
+          <p class="kicker">Credits</p>
+          <h2>Survivors</h2>
+          <div class="credits-list">
+            <p>
+              Music:
+              <a href="https://pixabay.com/music/rock-%C3%BAltimos-en-pie-459763/" target="_blank" rel="noreferrer"
+                >Últimos en Pie</a
+              >
+            </p>
+            <p>
+              Artist:
+              <a href="https://pixabay.com/users/telekoquitoman-53116210/" target="_blank" rel="noreferrer"
+                >Telekoquitoman</a
+              >
+            </p>
+            <p>Created by Hussain</p>
+          </div>
+          <div class="menu-actions">
+            <button id="backFromCredits" class="menu-button secondary-button" type="button">Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Last Light</span>
+      <span>Dead forest survival</span>
+    </footer>
+
+    <script src="game.js"></script>
+  </body>
+</html>

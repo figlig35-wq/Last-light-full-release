@@ -1,0 +1,17 @@
+{
+  "name": "Last Light",
+  "short_name": "Last Light",
+  "description": "A 2D top-down zombie survival game set in a dead forest.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#090b08",
+  "theme_color": "#090b08",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
